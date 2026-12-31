@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos533.erdos_533.variants.ehsss_upper",
+    "Erdos533.erdos_533.variants.delta_seven_ge_quarter",
+    "Erdos533.erdos_533.variants.delta_four_eq_zero"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

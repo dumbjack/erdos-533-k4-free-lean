@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: erdos_533_k4_free
+  description: Unified Lean 4 formalization of three EHSSS (1994) / Erdős–Rogers (1962) Ramsey-Turán bounds for Erdős Problem 533 (ehsss_upper, delta_seven_ge_quarter, delta_four_eq_zero).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C55
+sources:
+- title: On the Ramsey-Turán numbers of graphs
+  authors:
+  - Paul Erdős
+  - András Hajnal
+  - Miklós Simonovits
+  - Vera T. Sós
+  - Endre Szemerédi
+  location: Combinatorica 14 (1994), pp. 139–162
+  type: paper
+  relationship: formalizes
+  note: 'Proves Erdos533.erdos_533.variants.ehsss_upper (δ_3(5) <= 1/12), Erdos533.erdos_533.variants.delta_seven_ge_quarter (δ_3(7) >= 1/4, via Erdős–Rogers 1962), and Erdos533.erdos_533.variants.delta_four_eq_zero (δ_3(4) = 0).'
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/533.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/533.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statements: Erdos533.erdos_533.variants.ehsss_upper, Erdos533.erdos_533.variants.delta_seven_ge_quarter, Erdos533.erdos_533.variants.delta_four_eq_zero.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/533.lean
+  relationship: adapts
+  note: Adapted all three Erdős Problem 533 variant statements from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://github.com/dumbjack/erdos-533-ehsss-upper-lean/tree/ea75665da8ab77ef8fdab95a1ea1f148d5c32f0f
+  relationship: supersedes
+  note: Consolidated into this unified Erdős Problem 533 repository.
+- id: https://github.com/dumbjack/erdos-533-delta-seven-lean/tree/43cd4839c29901e0f9219e5b4726e50afa1ae310
+  relationship: supersedes
+  note: Consolidated into this unified Erdős Problem 533 repository.
+- id: https://github.com/dumbjack/erdos-533-delta-four-lean/tree/53d644664a2882b31faeea4595dbd4819424930e
+  relationship: supersedes
+  note: Consolidated into this unified Erdős Problem 533 repository.
+status:
+  scope: Unified Lean 4 formalization of three known Ramsey-Turán theorems on Erdős Problem 533 from google-deepmind/formal-conjectures (0 sorry in Solution; Challenge.lean intentionally retains sorry placeholders for comparator verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: "Hong Haomiao directed the project, established the research selection criteria, coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon generated and refined the Lean formalization and assisted with verification under human direction."
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom checks, and upstream/pp.all alignment checks. No independent human review of the mathematical proofs is claimed.
+alignment:
+  namespace: Erdos533
+  statements:
+  - name: erdos_533.variants.ehsss_upper
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/533.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: erdos_533.variants.delta_seven_ge_quarter
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/533.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: erdos_533.variants.delta_four_eq_zero
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/533.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
